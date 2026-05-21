@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理画面 | Custom Apparel Admin</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .admin-body { background: #f5f5f0; min-height: 100vh; padding: 24px 0; }
+  .admin-header { background: #1a1a1a; color: #fff; padding: 16px 0; margin-bottom: 32px; }
+  .admin-header h1 { font-family: var(--font-en); font-size: 22px; letter-spacing: 2px; }
+  .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .stat-card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .stat-label { font-size: 12px; color: #666; margin-bottom: 4px; }
+  .stat-value { font-size: 26px; font-weight: 700; color: #1a1a1a; }
+  .order-list { display: flex; flex-direction: column; gap: 16px; }
+  .order-card { background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .order-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
+  .order-id { font-family: monospace; font-size: 13px; color: #c9302c; font-weight: 700; }
+  .order-date { font-size: 12px; color: #666; }
+  .order-body { display: grid; grid-template-columns: 120px 1fr; gap: 20px; }
+  .order-design img { width: 100%; border: 1px solid #eee; border-radius: 4px; }
+  .order-info dl { display: grid; grid-template-columns: 100px 1fr; gap: 8px 16px; font-size: 13px; }
+  .order-info dt { color: #666; }
+  .order-info dd { font-weight: 600; }
+  .order-sizes { font-family: monospace; }
+  .empty-msg { text-align: center; padding: 60px; color: #999; }
+  .clear-btn { background: none; border: 1px solid #ddd; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; color: #666; }
+  .clear-btn:hover { background: #fee; border-color: #c9302c; color: #c9302c; }
+</style>
+</head>
+<body class="admin-body">
+
+<div class="admin-header">
+  <div class="container">
+    <h1>CUSTOM APPAREL — Admin</h1>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="admin-stats">
+    <div class="stat-card">
+      <div class="stat-label">総注文件数</div>
+      <div class="stat-value" id="statCount">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">総枚数</div>
+      <div class="stat-value" id="statQty">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">売上合計</div>
+      <div class="stat-value" id="statSales">¥0</div>
+    </div>
+    <div class="stat-card" style="display:flex;align-items:center;justify-content:center;">
+      <button class="clear-btn" id="clearBtn">ローカル履歴をクリア</button>
+    </div>
+  </div>
+
+  <h2 style="margin-bottom:16px;">注文一覧</h2>
+  <div class="order-list" id="orderList">
+    <div class="empty-msg">注文がまだありません。</div>
+  </div>
+
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

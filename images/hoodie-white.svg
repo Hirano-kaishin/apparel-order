@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="hoodie-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e0db"/>
+    </linearGradient>
+  </defs>
+  <!-- Hoodie body (thicker) -->
+  <path d="M 110 90
+           L 150 65
+           L 165 85
+           Q 200 110 235 85
+           L 250 65
+           L 290 90
+           L 340 125
+           L 315 175
+           L 295 158
+           L 295 345
+           Q 295 355 285 355
+           L 115 355
+           Q 105 355 105 345
+           L 105 158
+           L 85 175
+           L 60 125
+           Z"
+        fill="url(#hoodie-shade)"
+        stroke="#b8b8b0"
+        stroke-width="1.5"/>
+  <!-- Hood -->
+  <path d="M 150 65 L 165 85 Q 200 110 235 85 L 250 65 Q 230 30 200 30 Q 170 30 150 65 Z"
+        fill="#f0f0eb"
+        stroke="#b8b8b0"
+        stroke-width="1.5"/>
+  <!-- Hood inner -->
+  <path d="M 165 85 Q 200 105 235 85 Q 215 70 200 70 Q 185 70 165 85 Z"
+        fill="#d8d8d2"
+        opacity="0.5"/>
+  <!-- Drawstrings -->
+  <line x1="187" y1="95" x2="184" y2="155" stroke="#aaa" stroke-width="2"/>
+  <line x1="213" y1="95" x2="216" y2="155" stroke="#aaa" stroke-width="2"/>
+  <circle cx="184" cy="158" r="3" fill="#999"/>
+  <circle cx="216" cy="158" r="3" fill="#999"/>
+  <!-- Pocket -->
+  <path d="M 145 240 L 145 295 L 255 295 L 255 240 L 230 230 L 170 230 Z"
+        fill="none"
+        stroke="#c8c8c0"
+        stroke-width="1.2"/>
+</svg>

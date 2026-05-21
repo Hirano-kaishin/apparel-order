@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="tshirt-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8e8e3"/>
+    </linearGradient>
+  </defs>
+  <!-- T-shirt body -->
+  <path d="M 120 80
+           L 160 60
+           L 175 75
+           Q 200 95 225 75
+           L 240 60
+           L 280 80
+           L 330 110
+           L 310 160
+           L 290 145
+           L 290 340
+           Q 290 350 280 350
+           L 120 350
+           Q 110 350 110 340
+           L 110 145
+           L 90 160
+           L 70 110
+           Z"
+        fill="url(#tshirt-shade)"
+        stroke="#c8c8c0"
+        stroke-width="1.5"/>
+  <!-- Collar -->
+  <path d="M 175 75 Q 200 95 225 75 Q 215 90 200 90 Q 185 90 175 75 Z"
+        fill="#f0f0eb"
+        stroke="#c8c8c0"
+        stroke-width="1"/>
+  <!-- Subtle shadow -->
+  <ellipse cx="200" cy="200" rx="60" ry="80" fill="#000" opacity="0.02"/>
+</svg>

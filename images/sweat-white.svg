@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="sweat-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e4e4df"/>
+    </linearGradient>
+  </defs>
+  <!-- Sweat body -->
+  <path d="M 115 85
+           L 155 65
+           L 170 80
+           Q 200 100 230 80
+           L 245 65
+           L 285 85
+           L 335 115
+           L 315 165
+           L 295 150
+           L 295 340
+           Q 295 350 285 350
+           L 115 350
+           Q 105 350 105 340
+           L 105 150
+           L 85 165
+           L 65 115
+           Z"
+        fill="url(#sweat-shade)"
+        stroke="#bcbcb4"
+        stroke-width="1.5"/>
+  <!-- Crew neck rib -->
+  <path d="M 170 80 Q 200 100 230 80 Q 215 95 200 95 Q 185 95 170 80 Z"
+        fill="#e8e8e2"
+        stroke="#bcbcb4"
+        stroke-width="1.2"/>
+  <!-- Cuff ribbing on sleeves -->
+  <path d="M 75 145 L 85 165 L 105 150 L 100 130 Z" fill="#e0e0da" opacity="0.5"/>
+  <path d="M 325 145 L 315 165 L 295 150 L 300 130 Z" fill="#e0e0da" opacity="0.5"/>
+  <!-- Bottom ribbing -->
+  <line x1="115" y1="335" x2="295" y2="335" stroke="#bcbcb4" stroke-width="1.2" stroke-dasharray="3,2"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="polo-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8e8e3"/>
+    </linearGradient>
+  </defs>
+  <!-- Polo body -->
+  <path d="M 120 80
+           L 160 60
+           L 180 70
+           L 185 110
+           L 215 110
+           L 220 70
+           L 240 60
+           L 280 80
+           L 330 110
+           L 310 160
+           L 290 145
+           L 290 340
+           Q 290 350 280 350
+           L 120 350
+           Q 110 350 110 340
+           L 110 145
+           L 90 160
+           L 70 110
+           Z"
+        fill="url(#polo-shade)"
+        stroke="#c8c8c0"
+        stroke-width="1.5"/>
+  <!-- Collar (polo) -->
+  <path d="M 180 70 L 185 110 L 200 95 L 215 110 L 220 70 L 200 80 Z"
+        fill="#f0f0eb"
+        stroke="#c8c8c0"
+        stroke-width="1.2"/>
+  <!-- Placket -->
+  <line x1="200" y1="95" x2="200" y2="140" stroke="#c8c8c0" stroke-width="1.2"/>
+  <!-- Buttons -->
+  <circle cx="200" cy="110" r="2" fill="#aaa"/>
+  <circle cx="200" cy="125" r="2" fill="#aaa"/>
+  <!-- Subtle shadow -->
+  <ellipse cx="200" cy="220" rx="55" ry="70" fill="#000" opacity="0.02"/>
+</svg>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オリジナルアパレル受注 | Custom Apparel Order</title>
+<meta name="description" content="お好みのデザイン画像をアップロードして、Tシャツ・ポロシャツ・パーカーなどのオリジナルアパレルを注文できます。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <h1 class="site-title">CUSTOM <span>APPAREL</span></h1>
+    <nav class="site-nav">
+      <a href="#order">注文する</a>
+      <a href="#flow">ご利用の流れ</a>
+      <a href="#products">商品一覧</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h2 class="hero-title">あなたのデザインを、<br>世界に一着だけのウェアに。</h2>
+    <p class="hero-sub">画像をアップロードして、商品・色・サイズを選ぶだけ。<br>シンプルな3ステップでオリジナルアパレルが完成します。</p>
+    <a href="#order" class="btn btn-primary">注文をはじめる</a>
+  </div>
+</section>
+
+<section id="flow" class="section flow">
+  <div class="container">
+    <h2 class="section-title">ご利用の流れ</h2>
+    <div class="flow-grid">
+      <div class="flow-card">
+        <div class="flow-num">01</div>
+        <h3>デザインをアップ</h3>
+        <p>ロゴ、イラスト、写真など、プリントしたい画像を選んでアップロードします。</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">02</div>
+        <h3>商品を選択</h3>
+        <p>Tシャツ、ポロシャツ、パーカーなど、お好みのアイテムと色・サイズを選びます。</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">03</div>
+        <h3>プレビュー＆注文</h3>
+        <p>合成プレビューを確認して、お客様情報を入力。注文完了です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="section order">
+  <div class="container">
+    <h2 class="section-title">注文フォーム</h2>
+
+    <div class="order-layout">
+
+      <!-- 左：プレビュー -->
+      <div class="preview-area">
+        <div class="preview-stage" id="previewStage">
+          <div class="preview-product" id="previewProduct">
+            <!-- 商品ベース画像 -->
+            <img id="productBase" src="images/tshirt-white.svg" alt="商品プレビュー">
+            <!-- アップロード画像オーバーレイ -->
+            <img id="designOverlay" src="" alt="" class="design-overlay" style="display:none;">
+          </div>
+        </div>
+        <p class="preview-note">※ プレビューはイメージです。実際の仕上がりとは色味や位置が異なる場合があります。</p>
+      </div>
+
+      <!-- 右：フォーム -->
+      <div class="form-area">
+        <form id="orderForm" novalidate>
+
+          <!-- STEP 1: デザインを準備（画像アップロード or AI生成） -->
+          <div class="step-block">
+            <div class="step-label">STEP 1</div>
+            <h3 class="step-title">デザインを準備</h3>
+
+            <!-- タブ切替 -->
+            <div class="design-tabs" role="tablist">
+              <button type="button" class="design-tab active" data-tab="upload" role="tab" aria-selected="true">
+                <span class="design-tab-icon">📁</span>画像をアップロード
+              </button>
+              <button type="button" class="design-tab" data-tab="ai" role="tab" aria-selected="false">
+                <span class="design-tab-icon">✨</span>AIで生成
+              </button>
+            </div>
+
+            <!-- パネル：画像アップロード -->
+            <div class="design-panel active" data-panel="upload">
+              <div class="upload-area" id="uploadArea">
+                <input type="file" id="designFile" name="designFile" accept="image/*">
+                <label for="designFile" class="upload-label">
+                  <span class="upload-icon">＋</span>
+                  <span class="upload-text">クリックまたはドラッグで画像を選択</span>
+                  <span class="upload-hint">JPG / PNG / SVG（推奨：透過PNG）</span>
+                </label>
+                <div class="upload-filename" id="uploadFilename"></div>
+              </div>
+            </div>
+
+            <!-- パネル：AI生成 -->
+            <div class="design-panel" data-panel="ai">
+              <!-- API キー設定（折り畳み） -->
+              <details class="ai-key-area" id="aiKeyArea">
+                <summary>
+                  <span class="ai-key-status" id="aiKeyStatus">⚙ OpenAI APIキー未設定</span>
+                </summary>
+                <div class="ai-key-form">
+                  <p class="ai-key-note">
+                    OpenAI の API キーをご自身で取得して入力してください。<br>
+                    キーはこのブラウザの localStorage にのみ保存され、外部送信されません。
+                    <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">APIキー取得ページ ↗</a>
+                  </p>
+                  <div class="ai-key-row">
+                    <input type="password" id="openaiKey" placeholder="sk-..." autocomplete="off" spellcheck="false">
+                    <button type="button" class="btn-mini" id="toggleKeyVisibility" aria-label="表示切替">👁</button>
+                    <button type="button" class="btn-mini btn-mini-primary" id="saveKey">保存</button>
+                    <button type="button" class="btn-mini" id="clearKey">削除</button>
+                  </div>
+                </div>
+              </details>
+
+              <!-- プロンプト入力 -->
+              <label class="ai-prompt-label" for="aiPrompt">どんなデザインにしますか？</label>
+              <textarea id="aiPrompt" class="ai-prompt" rows="3"
+                placeholder="例：富士山の上を泳ぐクジラ、ミニマルなライン画、モノクロ"></textarea>
+
+              <!-- スタイルプリセット -->
+              <div class="ai-presets" role="group" aria-label="スタイル">
+                <button type="button" class="ai-preset" data-preset="">指定なし</button>
+                <button type="button" class="ai-preset" data-preset="minimal-line">ミニマル線画</button>
+                <button type="button" class="ai-preset" data-preset="vintage">ヴィンテージ</button>
+                <button type="button" class="ai-preset" data-preset="mono">モノクロ</button>
+                <button type="button" class="ai-preset" data-preset="streetwear">ストリート</button>
+                <button type="button" class="ai-preset" data-preset="cute">キュート</button>
+              </div>
+
+              <button type="button" class="btn btn-generate" id="generateBtn">
+                <span class="generate-icon">✨</span>
+                <span class="generate-text">デザインを生成する</span>
+              </button>
+
+              <!-- 生成結果 -->
+              <div class="ai-result" id="aiResult" hidden>
+                <div class="ai-result-thumb">
+                  <img id="aiResultImg" alt="生成されたデザイン">
+                </div>
+                <div class="ai-result-actions">
+                  <div class="ai-result-prompt" id="aiResultPrompt"></div>
+                  <button type="button" class="btn-mini" id="regenerateBtn">🔄 もう一度生成</button>
+                </div>
+              </div>
+
+              <!-- ステータス -->
+              <div class="ai-status" id="aiStatus" hidden></div>
+            </div>
+          </div>
+
+          <!-- STEP 2: 商品選択 -->
+          <div class="step-block">
+            <div class="step-label">STEP 2</div>
+            <h3 class="step-title">商品を選ぶ</h3>
+            <div class="product-select" id="productSelect">
+              <label class="product-option">
+                <input type="radio" name="product" value="tshirt" checked>
+                <div class="product-card">
+                  <div class="product-thumb">
+                    <img src="images/tshirt-white.svg" alt="Tシャツ">
+                  </div>
+                  <div class="product-name">Tシャツ</div>
+                  <div class="product-price">¥2,800〜</div>
+                </div>
+              </label>
+              <label class="product-option">
+                <input type="radio" name="product" value="polo">
+                <div class="product-card">
+                  <div class="product-thumb">
+                    <img src="images/polo-white.svg" alt="ポロシャツ">
+                  </div>
+                  <div class="product-name">ポロシャツ</div>
+                  <div class="product-price">¥3,800〜</div>
+                </div>
+              </label>
+              <label class="product-option">
+                <input type="radio" name="product" value="hoodie">
+                <div class="product-card">
+                  <div class="product-thumb">
+                    <img src="images/hoodie-white.svg" alt="パーカー">
+                  </div>
+                  <div class="product-name">パーカー</div>
+                  <div class="product-price">¥4,800〜</div>
+                </div>
+              </label>
+              <label class="product-option">
+                <input type="radio" name="product" value="sweat">
+                <div class="product-card">
+                  <div class="product-thumb">
+                    <img src="images/sweat-white.svg" alt="スウェット">
+                  </div>
+                  <div class="product-name">スウェット</div>
+                  <div class="product-price">¥4,200〜</div>
+                </div>
+              </label>
+              <label class="product-option">
+                <input type="radio" name="product" value="tote">
+                <div class="product-card">
+                  <div class="product-thumb">
+                    <img src="images/tote-white.svg" alt="トートバッグ">
+                  </div>
+                  <div class="product-name">トートバッグ</div>
+                  <div class="product-price">¥1,800〜</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 3: カラー選択 -->
+          <div class="step-block">
+            <div class="step-label">STEP 3</div>
+            <h3 class="step-title">カラーを選ぶ</h3>
+            <div class="color-select" id="colorSelect">
+              <label class="color-option">
+                <input type="radio" name="color" value="white" checked>
+                <span class="color-swatch" style="background:#ffffff;border:1px solid #ddd;"></span>
+                <span class="color-name">ホワイト</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="color" value="black">
+                <span class="color-swatch" style="background:#1a1a1a;"></span>
+                <span class="color-name">ブラック</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="color" value="navy">
+                <span class="color-swatch" style="background:#1f2a44;"></span>
+                <span class="color-name">ネイビー</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="color" value="gray">
+                <span class="color-swatch" style="background:#9aa0a6;"></span>
+                <span class="color-name">グレー</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="color" value="beige">
+                <span class="color-swatch" style="background:#d9c9a8;"></span>
+                <span class="color-name">ベージュ</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="color" value="red">
+                <span class="color-swatch" style="background:#c0392b;"></span>
+                <span class="color-name">レッド</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 4: サイズと枚数 -->
+          <div class="step-block">
+            <div class="step-label">STEP 4</div>
+            <h3 class="step-title">サイズと枚数</h3>
+            <div class="size-grid">
+              <div class="size-row">
+                <span class="size-label">XS</span>
+                <input type="number" name="size_xs" min="0" value="0" class="size-input">
+              </div>
+              <div class="size-row">
+                <span class="size-label">S</span>
+                <input type="number" name="size_s" min="0" value="0" class="size-input">
+              </div>
+              <div class="size-row">
+                <span class="size-label">M</span>
+                <input type="number" name="size_m" min="0" value="1" class="size-input">
+              </div>
+              <div class="size-row">
+                <span class="size-label">L</span>
+                <input type="number" name="size_l" min="0" value="0" class="size-input">
+              </div>
+              <div class="size-row">
+                <span class="size-label">XL</span>
+                <input type="number" name="size_xl" min="0" value="0" class="size-input">
+              </div>
+              <div class="size-row">
+                <span class="size-label">XXL</span>
+                <input type="number" name="size_xxl" min="0" value="0" class="size-input">
+              </div>
+            </div>
+            <div class="total-display">
+              <span>合計枚数：<strong id="totalQty">1</strong> 枚</span>
+              <span>小計：<strong id="totalPrice">¥2,800</strong></span>
+            </div>
+          </div>
+
+          <!-- STEP 5: お客様情報 -->
+          <div class="step-block">
+            <div class="step-label">STEP 5</div>
+            <h3 class="step-title">お客様情報</h3>
+            <div class="form-row">
+              <label for="customerName">お名前 <span class="req">必須</span></label>
+              <input type="text" id="customerName" name="customerName" required>
+            </div>
+            <div class="form-row">
+              <label for="customerEmail">メールアドレス <span class="req">必須</span></label>
+              <input type="email" id="customerEmail" name="customerEmail" required>
+            </div>
+            <div class="form-row">
+              <label for="customerTel">電話番号</label>
+              <input type="tel" id="customerTel" name="customerTel">
+            </div>
+            <div class="form-row">
+              <label for="customerAddress">配送先住所 <span class="req">必須</span></label>
+              <textarea id="customerAddress" name="customerAddress" rows="3" required></textarea>
+            </div>
+            <div class="form-row">
+              <label for="note">ご要望・備考</label>
+              <textarea id="note" name="note" rows="3" placeholder="プリント位置のご希望など"></textarea>
+            </div>
+          </div>
+
+          <div class="submit-area">
+            <button type="submit" class="btn btn-primary btn-large" id="submitBtn">
+              注文を送信する
+            </button>
+            <p class="submit-note">送信後、管理者より確認のメールをお送りします。</p>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 送信完了モーダル -->
+<div class="modal" id="completeModal">
+  <div class="modal-inner">
+    <div class="modal-icon">✓</div>
+    <h3>ご注文ありがとうございます</h3>
+    <p>注文内容を管理者へ送信しました。<br>確認のメールをお送りしますので、しばらくお待ちください。</p>
+    <button class="btn btn-primary" id="closeModal">閉じる</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Custom Apparel. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

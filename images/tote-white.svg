@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="tote-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8e8e0"/>
+    </linearGradient>
+  </defs>
+  <!-- Handles -->
+  <path d="M 145 130
+           Q 145 70 170 70
+           Q 200 70 200 110"
+        fill="none"
+        stroke="#c0c0b8"
+        stroke-width="6"
+        stroke-linecap="round"/>
+  <path d="M 255 130
+           Q 255 70 230 70
+           Q 200 70 200 110"
+        fill="none"
+        stroke="#c0c0b8"
+        stroke-width="6"
+        stroke-linecap="round"/>
+  <!-- Bag body -->
+  <path d="M 115 130
+           L 285 130
+           L 295 340
+           Q 295 350 285 350
+           L 115 350
+           Q 105 350 105 340
+           Z"
+        fill="url(#tote-shade)"
+        stroke="#b8b8b0"
+        stroke-width="1.5"/>
+  <!-- Top rim -->
+  <line x1="115" y1="130" x2="285" y2="130" stroke="#a8a8a0" stroke-width="2"/>
+  <!-- Subtle fabric texture lines -->
+  <line x1="140" y1="160" x2="140" y2="340" stroke="#000" stroke-width="0.3" opacity="0.05"/>
+  <line x1="200" y1="160" x2="200" y2="340" stroke="#000" stroke-width="0.3" opacity="0.05"/>
+  <line x1="260" y1="160" x2="260" y2="340" stroke="#000" stroke-width="0.3" opacity="0.05"/>
+</svg>
